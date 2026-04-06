@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MrTintMan — 30-Day Pilot Onboarding | Greenbriar Entertainment Studios</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1D3B32;
+    --forest-dark: #122620;
+    --forest-light: #264d41;
+    --gold: #B78B45;
+    --gold-light: #c9a05e;
+    --ivory: #F7F6F2;
+    --ivory-dark: #eceae3;
+    --charcoal: #3E3E3E;
+    --charcoal-light: #5a5a5a;
+    --white: #ffffff;
+    --border: rgba(29,59,50,0.15);
+    --shadow: 0 2px 20px rgba(29,59,50,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--charcoal);
+    min-height: 100vh;
+    font-size: 15px;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--forest);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: var(--gold);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .topbar-sub {
+    font-size: 11px;
+    color: rgba(247,246,242,0.5);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    background: var(--forest-dark);
+    height: 3px;
+  }
+  .progress-fill {
+    height: 3px;
+    background: var(--gold);
+    transition: width .4s ease;
+    width: 0%;
+  }
+
+  /* WELCOME SCREEN */
+  .welcome {
+    min-height: calc(100vh - 57px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    text-align: center;
+  }
+  .welcome-eyebrow {
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .welcome-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 500;
+    color: var(--forest);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    max-width: 680px;
+  }
+  .welcome-title span { color: var(--gold); }
+  .welcome-body {
+    font-size: 15px;
+    color: var(--charcoal-light);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 40px;
+  }
+  .welcome-stats {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .stat { text-align: center; }
+  .stat-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    color: var(--forest);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--charcoal-light);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .divider-gold {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 40px;
+  }
+
+  /* BUTTONS */
+  .btn-primary {
+    background: var(--forest);
+    color: var(--ivory);
+    border: none;
+    padding: 14px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    border-radius: 2px;
+  }
+  .btn-primary:hover { background: var(--forest-light); }
+  .btn-primary:active { transform: scale(.98); }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--forest-dark);
+    border: none;
+    padding: 14px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    border-radius: 2px;
+  }
+  .btn-gold:hover { background: var(--gold-light); }
+  .btn-gold:active { transform: scale(.98); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--charcoal);
+    border: 1px solid var(--border);
+    padding: 13px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: border-color .2s, color .2s;
+    border-radius: 2px;
+  }
+  .btn-outline:hover { border-color: var(--forest); color: var(--forest); }
+
+  /* FORM SECTION */
+  .form-wrap {
+    display: none;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  .form-wrap.active { display: block; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 500;
+    color: var(--forest);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--charcoal-light);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .q-block { margin-bottom: 28px; }
+  .q-label {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .q-num {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    min-width: 20px;
+  }
+  .q-text {
+    font-size: 14px;
+    color: var(--charcoal);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .q-hint {
+    font-size: 12px;
+    color: var(--charcoal-light);
+    margin-left: 30px;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--white);
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--charcoal);
+    resize: vertical;
+    min-height: 80px;
+    border-radius: 2px;
+    transition: border-color .2s, box-shadow .2s;
+    line-height: 1.6;
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(29,59,50,0.06);
+  }
+  textarea::placeholder { color: #aaa; }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    gap: 12px;
+  }
+  .step-indicator {
+    font-size: 12px;
+    color: var(--charcoal-light);
+    letter-spacing: .04em;
+  }
+
+  /* SUMMARY SCREEN */
+  .summary-wrap {
+    display: none;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  .summary-wrap.active { display: block; }
+
+  .summary-section { margin-bottom: 36px; }
+  .summary-section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--forest);
+    font-weight: 500;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .summary-qa { margin-bottom: 14px; }
+  .summary-q {
+    font-size: 12px;
+    color: var(--charcoal-light);
+    margin-bottom: 3px;
+    font-weight: 500;
+  }
+  .summary-a {
+    font-size: 14px;
+    color: var(--charcoal);
+    line-height: 1.6;
+    background: var(--white);
+    padding: 10px 14px;
+    border-left: 2px solid var(--gold);
+    border-radius: 0 2px 2px 0;
+  }
+  .summary-a.empty {
+    color: #bbb;
+    font-style: italic;
+    border-left-color: var(--border);
+  }
+
+  .submit-card {
+    background: var(--forest);
+    border-radius: 4px;
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .submit-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    color: var(--ivory);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .submit-card-body {
+    font-size: 13px;
+    color: rgba(247,246,242,0.65);
+    margin-bottom: 24px;
+    line-height: 1.7;
+  }
+  .submit-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--forest);
+    color: var(--ivory);
+    padding: 12px 28px;
+    border-radius: 2px;
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity .3s, transform .3s;
+    z-index: 200;
+    pointer-events: none;
+    border-left: 3px solid var(--gold);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .loading-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(29,59,50,0.85);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .loading-overlay.active { display: flex; }
+  .spinner {
+    width: 36px; height: 36px;
+    border: 2px solid rgba(247,246,242,0.2);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { color: var(--ivory); font-size: 13px; letter-spacing: .06em; }
+
+  @media(max-width:480px){
+    .topbar { padding: 12px 16px; }
+    .form-wrap, .summary-wrap { padding: 32px 16px 60px; }
+    .welcome { padding: 40px 20px; }
+    .nav-row { flex-direction: column; gap: 10px; }
+    .btn-primary, .btn-outline, .btn-gold { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div>
+    <div class="topbar-brand">Greenbriar Entertainment Studios</div>
+    <div class="topbar-sub">MrTintMan · 30-Day Growth Pilot</div>
+  </div>
+</div>
+<div class="progress-wrap">
+  <div class="progress-fill" id="progressFill"></div>
+</div>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Sending your answers...</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ============================================================
+     WELCOME SCREEN
+     ============================================================ -->
+<div id="screen-welcome">
+  <div class="welcome">
+    <div class="welcome-eyebrow">Greenbriar Entertainment Studios</div>
+    <h1 class="welcome-title">Welcome, <span>Joshua.</span></h1>
+    <div class="divider-gold"></div>
+    <p class="welcome-body">This onboarding takes about 10 minutes. Your answers help us execute your 30-day pilot with zero guesswork. There are no wrong answers — the more specific you are, the better your results.</p>
+    <div class="welcome-stats">
+      <div class="stat"><div class="stat-val">30</div><div class="stat-lbl">Day pilot</div></div>
+      <div class="stat"><div class="stat-val">8</div><div class="stat-lbl">Sections</div></div>
+      <div class="stat"><div class="stat-val">42</div><div class="stat-lbl">Questions</div></div>
+      <div class="stat"><div class="stat-val">~10</div><div class="stat-lbl">Minutes</div></div>
+    </div>
+    <button class="btn-primary" onclick="startForm()">Begin Onboarding →</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTIONS
+     ============================================================ -->
+
+<!-- SECTION 1 -->
+<div class="form-wrap" id="screen-1">
+  <div class="section-eyebrow">Section 1 of 8</div>
+  <div class="section-title">Business Goals</div>
+  <div class="section-desc">Get exact clarity on what success means in 30 days. Vague goals produce vague results.</div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">01</span><span class="q-text">What are your top 2 goals for this 30-day pilot?</span></div>
+    <div class="q-hint">E.g. "More wrap inquiries" / "Fill Monday–Tuesday slots"</div>
+    <textarea id="q1" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">02</span><span class="q-text">Which service do you want to push hardest during this pilot?</span></div>
+    <div class="q-hint">Tint, wraps, detailing, PPF — pick your primary target</div>
+    <textarea id="q2" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">03</span><span class="q-text">Are there specific slow days or revenue gaps you want to fix?</span></div>
+    <div class="q-hint">Monday–Tuesday, certain weeks, seasonal dips?</div>
+    <textarea id="q3" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">04</span><span class="q-text">What would make this pilot feel successful after 30 days?</span></div>
+    <div class="q-hint">Be specific — number of inquiries, bookings, revenue?</div>
+    <textarea id="q4" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">05</span><span class="q-text">What would make this pilot feel unsuccessful?</span></div>
+    <div class="q-hint">Define the failure condition upfront</div>
+    <textarea id="q5" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="nav-row">
+    <button class="btn-outline" onclick="goTo('welcome')">← Back</button>
+    <span class="step-indicator">1 / 8</span>
+    <button class="btn-primary" onclick="goTo(2)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="form-wrap" id="screen-2">
+  <div class="section-eyebrow">Section 2 of 8</div>
+  <div class="section-title">Services & Sales Priorities</div>
+  <div class="section-desc">Content without a sales priority is just footage. Lock the offer before the first shoot.</div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">06</span><span class="q-text">What are your main services and current prices?</span></div>
+    <div class="q-hint">Tint, wraps, detailing, PPF, windshield tint — list them all with prices</div>
+    <textarea id="q6" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">07</span><span class="q-text">Which service is the most profitable right now?</span></div>
+    <div class="q-hint">Gross margin, not just ticket price</div>
+    <textarea id="q7" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">08</span><span class="q-text">Which service is the easiest to sell?</span></div>
+    <div class="q-hint">Least friction, fastest close</div>
+    <textarea id="q8" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">09</span><span class="q-text">Which service needs more demand right now?</span></div>
+    <div class="q-hint">Likely wraps based on pilot goals</div>
+    <textarea id="q9" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">10</span><span class="q-text">Are there any current promotions, specials, or financing options?</span></div>
+    <div class="q-hint">Anything we can push in the content CTAs</div>
+    <textarea id="q10" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="nav-row">
+    <button class="btn-outline" onclick="goTo(1)">← Back</button>
+    <span class="step-indicator">2 / 8</span>
+    <button class="btn-primary" onclick="goTo(3)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="form-wrap" id="screen-3">
+  <div class="section-eyebrow">Section 3 of 8</div>
+  <div class="section-title">Ideal Customer</div>
+  <div class="section-desc">Without this, content will be generic. Generic content drives generic results.</div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">11</span><span class="q-text">Who is the ideal customer for wraps and high-ticket services?</span></div>
+    <div class="q-hint">Vehicle type, age, income level, car culture interest?</div>
+    <textarea id="q11" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">12</span><span class="q-text">What kind of customer do you want more of?</span></div>
+    <div class="q-hint">Fleet vehicles, luxury cars, enthusiasts?</div>
+    <textarea id="q12" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">13</span><span class="q-text">What kind of customer do you want less of?</span></div>
+    <div class="q-hint">Price shoppers, certain vehicle types, etc.</div>
+    <textarea id="q13" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">14</span><span class="q-text">What objections do customers raise most often?</span></div>
+    <div class="q-hint">Price, timeline, quality concerns?</div>
+    <textarea id="q14" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">15</span><span class="q-text">What usually makes customers say yes?</span></div>
+    <div class="q-hint">What closes the deal — seeing the work, reviews, price match?</div>
+    <textarea id="q15" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="nav-row">
+    <button class="btn-outline" onclick="goTo(2)">← Back</button>
+    <span class="step-indicator">3 / 8</span>
+    <button class="btn-primary" onclick="goTo(4)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="form-wrap" id="screen-4">
+  <div class="section-eyebrow">Section 4 of 8</div>
+  <div class="section-title">Brand Positioning</div>
+  <div class="section-desc">You cannot strengthen brand presence if the brand identity is fuzzy.</div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">16</span><span class="q-text">How do you want the MrTintMan brand to feel online?</span></div>
+    <div class="q-hint">Premium, aggressive, approachable, luxury, performance-driven?</div>
+    <textarea id="q16" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">17</span><span class="q-text">What makes MrTintMan different from other shops in Hattiesburg?</span></div>
+    <div class="q-hint">Quality, speed, specialization, customer experience?</div>
+    <textarea id="q17" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">18</span><span class="q-text">What do customers compliment most after the job is done?</span></div>
+    <div class="q-hint">Real feedback = real positioning</div>
+    <textarea id="q18" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">19</span><span class="q-text">What do you never want the brand to feel like?</span></div>
+    <div class="q-hint">Cheap, rushed, generic — what to avoid</div>
+    <textarea id="q19" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">20</span><span class="q-text">Are you trying to look more premium, trusted, high-end, or performance-driven?</span></div>
+    <div class="q-hint">Pick the one that fits best right now</div>
+    <textarea id="q20" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="nav-row">
+    <button class="btn-outline" onclick="goTo(3)">← Back</button>
+    <span class="step-indicator">4 / 8</span>
+    <button class="btn-primary" onclick="goTo(5)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="form-wrap" id="screen-5">
+  <div class="section-eyebrow">Section 5 of 8</div>
+  <div class="section-title">Content Assets</div>
+  <div class="section-desc">This is where most pilots get sloppy. Secure the raw material before the first shoot.</div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">21</span><span class="q-text">What existing photos and videos do you already have?</span></div>
+    <div class="q-hint">Before/afters, installs, reactions, shop footage</div>
+    <textarea id="q21" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">22</span><span class="q-text">Do you have before-and-after content ready to use?</span></div>
+    <div class="q-hint">Strongest proof content for wraps and tint</div>
+    <textarea id="q22" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">23</span><span class="q-text">Are there upcoming jobs we should plan to capture?</span></div>
+    <div class="q-hint">Exotic cars, complex wraps, dramatic tint installs</div>
+    <textarea id="q23" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">24</span><span class="q-text">Who is comfortable being on camera?</span></div>
+    <div class="q-hint">Owner, staff, customers — who can speak to the work?</div>
+    <textarea id="q24" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">25</span><span class="q-text">Are there styles of content you like or dislike?</span></div>
+    <div class="q-hint">Reference any accounts or creators whose style resonates</div>
+    <textarea id="q25" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">26</span><span class="q-text">What days and times work best for filming sessions?</span></div>
+    <div class="q-hint">We need 1–2 sessions locked in before the pilot starts</div>
+    <textarea id="q26" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">27</span><span class="q-text">Are there any restrictions on filming customers or vehicles?</span></div>
+    <div class="q-hint">Privacy or permission considerations</div>
+    <textarea id="q27" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="nav-row">
+    <button class="btn-outline" onclick="goTo(4)">← Back</button>
+    <span class="step-indicator">5 / 8</span>
+    <button class="btn-primary" onclick="goTo(6)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="form-wrap" id="screen-6">
+  <div class="section-eyebrow">Section 6 of 8</div>
+  <div class="section-title">Customer Flow</div>
+  <div class="section-desc">Content can work and the pilot still looks like it failed if nobody answers leads fast enough.</div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">28</span><span class="q-text">What is the main action you want content to drive?</span></div>
+    <div class="q-hint">Calls, DMs, quote requests, appointments, or walk-ins?</div>
+    <textarea id="q28" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">29</span><span class="q-text">What is the main phone number and contact path?</span></div>
+    <div class="q-hint">The exact number and method that goes in every CTA</div>
+    <textarea id="q29" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">30</span><span class="q-text">Who responds to new leads and how fast?</span></div>
+    <div class="q-hint">Response speed is a make-or-break variable</div>
+    <textarea id="q30" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">31</span><span class="q-text">What happens after a new lead comes in?</span></div>
+    <div class="q-hint">Is there a script? A booking link? A follow-up process?</div>
+    <textarea id="q31" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">32</span><span class="q-text">Are there missed opportunities because responses are delayed?</span></div>
+    <div class="q-hint">Be honest — this is the most common pilot killer</div>
+    <textarea id="q32" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="nav-row">
+    <button class="btn-outline" onclick="goTo(5)">← Back</button>
+    <span class="step-indicator">6 / 8</span>
+    <button class="btn-primary" onclick="goTo(7)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 7 -->
+<div class="form-wrap" id="screen-7">
+  <div class="section-eyebrow">Section 7 of 8</div>
+  <div class="section-title">Approvals & Communication</div>
+  <div class="section-desc">If this is not defined upfront, edits stall, posts stall, and momentum dies.</div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">33</span><span class="q-text">Who is the final decision-maker and who approves content?</span></div>
+    <div class="q-hint">One person needs to own approvals</div>
+    <textarea id="q33" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">34</span><span class="q-text">What is the fastest approval method?</span></div>
+    <div class="q-hint">Text, shared folder, DM — specify platform and number</div>
+    <textarea id="q34" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">35</span><span class="q-text">How quickly can approvals realistically happen?</span></div>
+    <div class="q-hint">24 hours max is the standard — get commitment upfront</div>
+    <textarea id="q35" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">36</span><span class="q-text">What day and time works best for the weekly check-in?</span></div>
+    <div class="q-hint">The agreement allows 1 check-in per week — lock it now</div>
+    <textarea id="q36" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="nav-row">
+    <button class="btn-outline" onclick="goTo(6)">← Back</button>
+    <span class="step-indicator">7 / 8</span>
+    <button class="btn-primary" onclick="goTo(8)">Next →</button>
+  </div>
+</div>
+
+<!-- SECTION 8 -->
+<div class="form-wrap" id="screen-8">
+  <div class="section-eyebrow">Section 8 of 8</div>
+  <div class="section-title">Access & Logistics</div>
+  <div class="section-desc">This is where execution lives or dies. Every unanswered item here is a risk to the timeline.</div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">37</span><span class="q-text">What are the shop business hours?</span></div>
+    <textarea id="q37" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">38</span><span class="q-text">Who is the on-site point of contact for shoot days?</span></div>
+    <div class="q-hint">The person who lets us in and coordinates on the ground</div>
+    <textarea id="q38" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">39</span><span class="q-text">What social media handles should be used?</span></div>
+    <div class="q-hint">Instagram, Facebook, TikTok — exact handles</div>
+    <textarea id="q39" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">40</span><span class="q-text">Do you have logo files, brand colors, and fonts available?</span></div>
+    <div class="q-hint">Send these before the pilot starts</div>
+    <textarea id="q40" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">41</span><span class="q-text">What upcoming jobs or services are most visually impressive?</span></div>
+    <div class="q-hint">Plan shoots around the best raw material</div>
+    <textarea id="q41" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="q-block">
+    <div class="q-label"><span class="q-num">42</span><span class="q-text">Are there any legal or privacy concerns with filming customers or vehicles?</span></div>
+    <textarea id="q42" placeholder="Type your answer here..."></textarea>
+  </div>
+  <div class="nav-row">
+    <button class="btn-outline" onclick="goTo(7)">← Back</button>
+    <span class="step-indicator">8 / 8</span>
+    <button class="btn-primary" onclick="goToSummary()">Review Answers →</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     SUMMARY SCREEN
+     ============================================================ -->
+<div class="summary-wrap" id="screen-summary">
+  <div class="section-eyebrow">Almost done</div>
+  <div class="section-title">Review Your Answers</div>
+  <div class="section-desc">Look everything over before submitting. You can go back and edit any section.</div>
+  <div id="summaryContent"></div>
+  <div class="submit-card">
+    <div class="submit-card-title">Ready to submit?</div>
+    <div class="submit-card-body">Your answers will be sent directly to the Greenbriar team at Greenbriarent@gmail.com. We'll review everything before your first shoot.</div>
+    <div class="submit-row">
+      <button class="btn-outline" style="color:var(--ivory);border-color:rgba(247,246,242,0.3)" onclick="goTo(8)">← Edit answers</button>
+      <button class="btn-gold" onclick="submitForm()">Submit to Greenbriar →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CONFIRMATION SCREEN
+     ============================================================ -->
+<div id="screen-confirm" style="display:none">
+  <div class="welcome">
+    <div class="welcome-eyebrow">Submission complete</div>
+    <h1 class="welcome-title">You're all set, <span>Joshua.</span></h1>
+    <div class="divider-gold"></div>
+    <p class="welcome-body">Your onboarding answers have been sent to the Greenbriar team. We'll review everything and reach out to lock in your first shoot date and weekly check-in time.</p>
+    <p style="font-size:13px;color:var(--charcoal-light);margin-bottom:32px">Questions? Reach us at Greenbriarent@gmail.com</p>
+    <button class="btn-primary" onclick="downloadAnswers()">Download a copy of your answers</button>
+  </div>
+</div>
+
+<script>
+const SECTIONS = [
+  { title: 'Business Goals', qs: [
+    { n:'01', q:'What are your top 2 goals for this 30-day pilot?', id:'q1' },
+    { n:'02', q:'Which service do you want to push hardest during this pilot?', id:'q2' },
+    { n:'03', q:'Are there specific slow days or revenue gaps you want to fix?', id:'q3' },
+    { n:'04', q:'What would make this pilot feel successful after 30 days?', id:'q4' },
+    { n:'05', q:'What would make this pilot feel unsuccessful?', id:'q5' },
+  ]},
+  { title: 'Services & Sales Priorities', qs: [
+    { n:'06', q:'What are your main services and current prices?', id:'q6' },
+    { n:'07', q:'Which service is the most profitable right now?', id:'q7' },
+    { n:'08', q:'Which service is the easiest to sell?', id:'q8' },
+    { n:'09', q:'Which service needs more demand right now?', id:'q9' },
+    { n:'10', q:'Are there any current promotions, specials, or financing options?', id:'q10' },
+  ]},
+  { title: 'Ideal Customer', qs: [
+    { n:'11', q:'Who is the ideal customer for wraps and high-ticket services?', id:'q11' },
+    { n:'12', q:'What kind of customer do you want more of?', id:'q12' },
+    { n:'13', q:'What kind of customer do you want less of?', id:'q13' },
+    { n:'14', q:'What objections do customers raise most often?', id:'q14' },
+    { n:'15', q:'What usually makes customers say yes?', id:'q15' },
+  ]},
+  { title: 'Brand Positioning', qs: [
+    { n:'16', q:'How do you want the MrTintMan brand to feel online?', id:'q16' },
+    { n:'17', q:'What makes MrTintMan different from other shops in Hattiesburg?', id:'q17' },
+    { n:'18', q:'What do customers compliment most after the job is done?', id:'q18' },
+    { n:'19', q:'What do you never want the brand to feel like?', id:'q19' },
+    { n:'20', q:'Are you trying to look more premium, trusted, high-end, or performance-driven?', id:'q20' },
+  ]},
+  { title: 'Content Assets', qs: [
+    { n:'21', q:'What existing photos and videos do you already have?', id:'q21' },
+    { n:'22', q:'Do you have before-and-after content ready to use?', id:'q22' },
+    { n:'23', q:'Are there upcoming jobs we should plan to capture?', id:'q23' },
+    { n:'24', q:'Who is comfortable being on camera?', id:'q24' },
+    { n:'25', q:'Are there styles of content you like or dislike?', id:'q25' },
+    { n:'26', q:'What days and times work best for filming sessions?', id:'q26' },
+    { n:'27', q:'Are there any restrictions on filming customers or vehicles?', id:'q27' },
+  ]},
+  { title: 'Customer Flow', qs: [
+    { n:'28', q:'What is the main action you want content to drive?', id:'q28' },
+    { n:'29', q:'What is the main phone number and contact path?', id:'q29' },
+    { n:'30', q:'Who responds to new leads and how fast?', id:'q30' },
+    { n:'31', q:'What happens after a new lead comes in?', id:'q31' },
+    { n:'32', q:'Are there missed opportunities because responses are delayed?', id:'q32' },
+  ]},
+  { title: 'Approvals & Communication', qs: [
+    { n:'33', q:'Who is the final decision-maker and who approves content?', id:'q33' },
+    { n:'34', q:'What is the fastest approval method?', id:'q34' },
+    { n:'35', q:'How quickly can approvals realistically happen?', id:'q35' },
+    { n:'36', q:'What day and time works best for the weekly check-in?', id:'q36' },
+  ]},
+  { title: 'Access & Logistics', qs: [
+    { n:'37', q:'What are the shop business hours?', id:'q37' },
+    { n:'38', q:'Who is the on-site point of contact for shoot days?', id:'q38' },
+    { n:'39', q:'What social media handles should be used?', id:'q39' },
+    { n:'40', q:'Do you have logo files, brand colors, and fonts available?', id:'q40' },
+    { n:'41', q:'What upcoming jobs or services are most visually impressive?', id:'q41' },
+    { n:'42', q:'Are there any legal or privacy concerns with filming customers or vehicles?', id:'q42' },
+  ]},
+];
+
+function getAnswers() {
+  const out = {};
+  SECTIONS.forEach(s => s.qs.forEach(q => { out[q.id] = (document.getElementById(q.id)||{value:''}).value.trim(); }));
+  return out;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('[id^="screen-"]').forEach(el => {
+    el.style.display = 'none';
+    if (el.classList.contains('form-wrap')) el.classList.remove('active');
+    if (el.classList.contains('summary-wrap')) el.classList.remove('active');
+  });
+  const el = document.getElementById('screen-' + id);
+  if (!el) return;
+  el.style.display = '';
+  if (el.classList.contains('form-wrap')) el.classList.add('active');
+  if (el.classList.contains('summary-wrap')) el.classList.add('active');
+  window.scrollTo(0, 0);
+  updateProgress(id);
+}
+
+function updateProgress(id) {
+  const map = { welcome: 0, 1: 12, 2: 24, 3: 36, 4: 48, 5: 60, 6: 72, 7: 84, 8: 92, summary: 98, confirm: 100 };
+  document.getElementById('progressFill').style.width = (map[id] || 0) + '%';
+}
+
+function startForm() { showScreen(1); }
+function goTo(n) { showScreen(n === 'welcome' ? 'welcome' : n); }
+
+function goToSummary() {
+  buildSummary();
+  showScreen('summary');
+}
+
+function buildSummary() {
+  const answers = getAnswers();
+  const html = SECTIONS.map(s => `
+    <div class="summary-section">
+      <div class="summary-section-title">${s.title}</div>
+      ${s.qs.map(q => {
+        const a = answers[q.id];
+        return `<div class="summary-qa">
+          <div class="summary-q">Q${q.n} — ${q.q}</div>
+          <div class="summary-a${a ? '' : ' empty'}">${a || 'No answer provided'}</div>
+        </div>`;
+      }).join('')}
+    </div>`).join('');
+  document.getElementById('summaryContent').innerHTML = html;
+}
+
+function showToast(msg, duration = 3000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+function buildEmailBody() {
+  const answers = getAnswers();
+  const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  let body = `MRTINTMAN — 30-DAY PILOT ONBOARDING\nSubmitted: ${date}\nClient: Joshua Brown | MrTintMan\n\n`;
+  body += '='.repeat(50) + '\n\n';
+  SECTIONS.forEach(s => {
+    body += s.title.toUpperCase() + '\n' + '-'.repeat(30) + '\n';
+    s.qs.forEach(q => {
+      const a = answers[q.id];
+      body += `Q${q.n}: ${q.q}\nA: ${a || '(no answer provided)'}\n\n`;
+    });
+    body += '\n';
+  });
+  return body;
+}
+
+function submitForm() {
+  const overlay = document.getElementById('loadingOverlay');
+  overlay.classList.add('active');
+
+  const answers = getAnswers();
+  const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const body = buildEmailBody();
+
+  // Use mailto as the delivery method (works when emailed as a file)
+  const mailto = `mailto:Greenbriarent@gmail.com?subject=MrTintMan%20Onboarding%20Answers%20—%20${encodeURIComponent(date)}&body=${encodeURIComponent(body)}`;
+
+  setTimeout(() => {
+    overlay.classList.remove('active');
+    window.location.href = mailto;
+    showScreen('confirm');
+  }, 1200);
+}
+
+function downloadAnswers() {
+  const body = buildEmailBody();
+  const blob = new Blob([body], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'MrTintMan_Onboarding_Answers.txt';
+  a.click();
+  showToast('Download started');
+}
+
+// Init
+showScreen('welcome');
+</script>
+</body>
+</html>
